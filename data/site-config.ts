@@ -17,6 +17,7 @@ export const siteConfig = {
   naserSolutionsUrl: "https://www.naser-solutions.de",
   nav: [
     { href: "/", label: "Home" },
+    { href: "/events", label: "Events" },
     { href: "/menu", label: "Menü" },
     { href: "/lounge", label: "Lounge" },
     { href: "/standort", label: "Standort" },

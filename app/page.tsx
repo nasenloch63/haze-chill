@@ -1,11 +1,12 @@
 import Image from "next/image"
 import Link from "next/link"
-import { Camera, Gamepad2, MapPin, Martini, Sun, Users } from "lucide-react"
+import { ArrowUpRight, Calendar, Camera, Gamepad2, MapPin, Martini, Sun, Users } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { InstagramFeed } from "@/components/instagram-feed"
 import { MenuGallery } from "@/components/menu-gallery"
 import { ScrollWalkthrough } from "@/components/scroll-walkthrough"
 import { SectionHeading } from "@/components/sections"
+import { recurringEvents } from "@/data/events"
 import { siteConfig } from "@/data/site-config"
 
 const features = [
@@ -29,6 +30,55 @@ export default function HomePage() {
     <ScrollWalkthrough />
 
     <section className="border-y border-border bg-card px-4 py-24 md:px-8"><div className="mx-auto flex max-w-7xl flex-col gap-12"><div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><SectionHeading eyebrow="Speisekarte" title="Speisekarte" copy="Unsere aktuelle Karte – direkt aus dem Haze & Chill Café."/><Button variant="outline" nativeButton={false} render={<Link href="/menu" />}>Gesamtes Menü</Button></div><MenuGallery /></div></section>
+
+    <section className="px-4 py-24 md:px-8">
+      <div className="mx-auto flex max-w-7xl flex-col gap-12">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <SectionHeading
+            eyebrow="Events & Termine"
+            title="Regelmäßige Events."
+            copy="Jeden 3. Donnerstag im Monat: DHV-Ortsgruppe Kassel. Jeden 1. Freitag im Monat: Living Soil Event (Kasseler Canna-Cup)."
+          />
+          <Button variant="outline" nativeButton={false} render={<Link href="/events" />}>
+            <Calendar data-icon="inline-start" />
+            Alle Termine &amp; Flyer
+          </Button>
+        </div>
+
+        <div className="grid gap-6 lg:grid-cols-2">
+          {[recurringEvents.dhv, recurringEvents.livingSoil].map((event) => (
+            <article
+              key={event.id}
+              className="grid items-center gap-6 rounded-3xl border border-border bg-card p-6 sm:grid-cols-[200px_1fr]"
+            >
+              <Link href="/events" className="overflow-hidden rounded-2xl border border-border bg-black/50">
+                <Image
+                  src={event.flyerSrc}
+                  alt={event.flyerAlt}
+                  width={768}
+                  height={1024}
+                  className="h-auto w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
+                />
+              </Link>
+              <div className="flex flex-col gap-3">
+                <p className="font-mono text-xs font-bold uppercase tracking-widest text-primary">
+                  {event.eyebrow}
+                </p>
+                <h3 className="text-2xl font-black tracking-tight">{event.title}</h3>
+                <p className="text-sm font-semibold text-foreground">{event.nextDateLabel}</p>
+                <p className="text-sm leading-6 text-muted-foreground">{event.description}</p>
+                <div className="pt-2">
+                  <Button size="sm" nativeButton={false} render={<Link href="/events" />}>
+                    Details &amp; Flyer ansehen
+                    <ArrowUpRight data-icon="inline-end" />
+                  </Button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
 
     <InstagramFeed />
 
